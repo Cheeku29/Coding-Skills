@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Records Dashboard</h1>
+            <p>Store, edit and search student information in your browser.</p>
+        </header>
+
+        <!-- Layout wrapper for form + table -->
+        <div class="layout">
+            <!-- Left: Form section -->
+            <section class="form-section">
+                <h2>Add / Update Student</h2>
+                <form id="studentForm">
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Eg: Arindam Gupta" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rollNo">Roll Number</label>
+                        <input type="number" id="rollNo" placeholder="Eg: 101" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="classGrade">Class / Section</label>
+                        <input type="text" id="classGrade" placeholder="Eg: CSE - A" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cgpa">CGPA (0 - 10)</label>
+                        <input type="number" id="cgpa" step="0.01" min="0" max="10" placeholder="Eg: 8.75" required>
+                    </div>
+
+                    <button type="submit" class="btn-add" id="submitBtn">
+                        Save Student
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right: List section -->
+            <section class="list-section">
+                <h2>Student List</h2>
+
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search by student name...">
+                </div>
+
+                <div class="table-container">
+                    <table id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>Roll</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>CGPA</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be added by JS -->
+                        </tbody>
+                    </table>
+
+                    <p id="noDataMessage" class="no-data">
+                        No students added yet. Use the form to add a record.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
